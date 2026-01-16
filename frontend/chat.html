@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrickShop - Chatbot</title>
+    <link rel="stylesheet" href="public/chatbot.css">
+    <style>
+        /* Welcome Popup Styles */
+        #welcomePopup {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            padding: 20px;
+            display: none;
+            z-index: 10002;
+            animation: slideUp 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .welcome-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .welcome-text h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .welcome-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .start-chat-btn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+
+        .close-popup-btn {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #e9ecef;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #welcomePopup {
+                width: 85vw;
+                right: 7.5vw;
+                bottom: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Chat Button (Fixed Position) -->
+    <div id="chatBotButton" class="floating-chat-btn">
+        <div class="chat-icon">🏗️</div>
+        <div class="notification-badge" id="notificationBadge" style="display: none;">!</div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div id="welcomePopup">
+        <div class="welcome-header">
+            <div class="welcome-logo">🏗️</div>
+            <div class="welcome-text">
+                <h4>BrickShop Assistant</h4>
+                <p id="welcomeMessageText">Namaste! BrickShop ma hajrulai swagat cha. Ma tapaiko brick ko barema kasari sahayog garna sakchu?</p>
+            </div>
+        </div>
+        <div class="welcome-actions">
+            <button class="welcome-btn start-chat-btn" onclick="startChat()">Start Chat</button>
+            <button class="welcome-btn close-popup-btn" onclick="closeWelcomePopup()">Maybe Later</button>
+        </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatWindow" class="chat-window">
+        <div class="chat-header">
+            <div class="chat-logo">🏗️</div>
+            <div class="chat-header-text">
+                <h3>BrickShop</h3>
+                <p>Your trusted brick supplier</p>
+            </div>
+            <button class="close-btn" onclick="toggleChatWindow()">×</button>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="sendQuickMessage('hajur sanga kun kun itta uplabda cha?')">Bricks Info</button>
+            <button class="quick-btn" onclick="sendQuickMessage('101 brick ko price kati ho?')">101 Price</button>
+            <button class="quick-btn" onclick="sendQuickMessage('C.M. itta ko price k ho?')">C.M. Price</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Delivery charge kati lagcha?')">Delivery</button>
+            <button class="quick-btn" onclick="sendQuickMessage('10x10 wall ma kati itta lagcha?')">Calculate</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Advance booking garda k faida cha?')">Advance Booking</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Contact number k ho?')">Contact</button>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <!-- Chat messages will be added here by JavaScript -->
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Type your message here... (Nepali or English)" 
+                   onkeypress="handleKeyPress(event)">
+            <button id="sendButton" onclick="sendMessage()" title="Send message"></button>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="widget.js"></script>
+</body>
+</html>
